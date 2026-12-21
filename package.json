@@ -1,0 +1,9 @@
+{
+  "name": "componentes",
+  "version": "1.0.0",
+  "description": "Web components acessíveis e sem dependências: diálogo, abas, combobox e avisos.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "start": "npx --yes serve .", "test": "vitest run", "test:coverage": "vitest run --coverage" },
+  "devDependencies": { "@vitest/coverage-v8": "^3.0.0", "jsdom": "^26.0.0", "vitest": "^3.0.0" }
+}

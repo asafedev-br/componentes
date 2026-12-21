@@ -1,0 +1,59 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: light; }
+body { font: 1.0625rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif; background: #f3f4f8; color: var(--c-text); }
+::selection { background: var(--c-focus); color: #101426; }
+a { color: var(--c-accent); text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible, pre:focus-visible, input:focus-visible { outline: 3px solid var(--c-focus); box-shadow: 0 0 0 5px var(--c-text); }
+.skip { position: absolute; top: -5rem; left: 1rem; background: #fff; padding: .5rem 1rem; z-index: 20; }
+.skip:focus { top: 1rem; }
+kbd { font: 700 .85em "Atkinson Hyperlegible Mono", monospace; background: #fff; border: 1px solid var(--c-border); border-bottom-width: 3px; border-radius: 5px; padding: .05em .45em; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(18rem, 32vw, 28rem); align-items: start; }
+main { padding: clamp(1.5rem, 5vw, 4rem); max-width: 50rem; width: 100%; justify-self: center; }
+header { display: grid; gap: 1rem; padding-bottom: 1rem; }
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; color: var(--c-accent); }
+.lead { font-size: 1.2rem; max-width: 36rem; }
+main > section { margin-top: 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+h2 { font-size: 1.8rem; line-height: 1.15; font-weight: 800; }
+h3 { font-size: 1.35rem; line-height: 1.2; margin-bottom: .5rem; }
+.demo { background: var(--c-surface); border-radius: 12px; border: 1px solid #d6d9e6; padding: 1.5rem; }
+.demo.tall { min-height: 8rem; }
+.demo.row { display: flex; flex-wrap: wrap; gap: .75rem; }
+fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1rem; }
+legend { font-weight: 700; margin-bottom: .4rem; }
+input[type="radio"], input[type="range"] { accent-color: var(--c-accent); }
+.range { display: grid; max-width: 18rem; font-weight: 700; }
+.value { font: .85rem "Atkinson Hyperlegible Mono", monospace; color: var(--c-muted); margin-top: .5rem; }
+
+.code details { border-top: 1px solid #d6d9e6; min-width: 0; }
+.code summary { cursor: pointer; padding: .5rem 0; font: .85rem "Atkinson Hyperlegible Mono", monospace; }
+.code pre { max-height: 18rem; overflow: auto; background: #101426; color: #e9ecf8; border-radius: 8px; padding: 1rem; font: .75rem/1.6 "Atkinson Hyperlegible Mono", monospace; tab-size: 2; margin: .5rem 0 .75rem; }
+.code { display: grid; grid-template-columns: minmax(0, 1fr); }
+.code .c-button { font-size: .85rem; padding: .35rem .8rem; }
+
+.reader { position: sticky; top: 0; height: 100svh; background: #1736a8; color: #fff; padding: 2.5rem 2rem; display: flex; flex-direction: column; gap: 1.25rem; overflow: hidden; }
+.reader h2 { font-size: 1rem; font-weight: 700; color: #cfd8ff; }
+.say { font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+.live { font-size: 1.15rem; color: var(--c-focus); min-height: 1.6em; }
+.keys { margin-top: auto; display: flex; flex-wrap: wrap-reverse; gap: .5rem; min-height: 4rem; align-content: flex-start; }
+.keys kbd { color: #101426; font-size: 1.1rem; min-width: 3rem; text-align: center; padding: .5rem .7rem; border-color: #9aa8e8; border-bottom-width: 6px; animation: press .25s cubic-bezier(.22, 1, .36, 1); }
+.keys kbd:last-child { background: var(--c-focus); border-color: #b39500; }
+@keyframes press { from { translate: 0 4px; } }
+.note { font-size: .85rem; color: #cfd8ff; }
+footer { padding-top: 3rem; }
+
+@media (max-width: 56rem) {
+  .layout { display: block; }
+  body { padding-bottom: 11rem; }
+  .reader { position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: 10rem; padding: .75rem 1rem; gap: .25rem; z-index: 5; }
+  .reader h2 { font-size: .8rem; }
+  .say { font-size: 1.15rem; }
+  .live { font-size: .95rem; }
+  .keys { min-height: 0; flex-wrap: nowrap; overflow: hidden; justify-content: flex-end; }
+  .keys kbd { font-size: .8rem; min-width: 2rem; padding: .15rem .4rem; border-bottom-width: 3px; }
+  .note { display: none; }
+  c-toaster { bottom: 11rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+@media (min-width: 56.01rem) { c-toaster { right: calc(clamp(18rem, 32vw, 28rem) + 1rem); } }

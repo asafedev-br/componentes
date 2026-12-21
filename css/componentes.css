@@ -1,0 +1,51 @@
+/* Estilos dos componentes. Troque as variáveis para mudar o tema. */
+:root {
+  --c-accent: #1736a8;
+  --c-on-accent: #fff;
+  --c-surface: #fff;
+  --c-text: #101426;
+  --c-muted: #464d66;
+  --c-border: #7c849e;
+  --c-focus: #ffd400;
+  --c-radius: 8px;
+}
+/* anel amarelo com contorno escuro: visível em fundo claro ou escuro */
+c-tabs :focus-visible, c-combobox :focus-visible, c-dialog :focus-visible, c-toaster :focus-visible, .c-button:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px var(--c-text);
+}
+.c-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.c-button { font: inherit; font-weight: 700; padding: .65rem 1.15rem; border: 2px solid var(--c-accent); border-radius: var(--c-radius); background: var(--c-accent); color: var(--c-on-accent); cursor: pointer; }
+.c-button.quiet { background: var(--c-surface); color: var(--c-accent); }
+.c-button:hover { filter: brightness(1.15); }
+
+c-tabs, c-combobox { display: block; }
+c-tabs [data-list] { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 2px solid var(--c-border); padding: 6px 6px 0; }
+c-tabs [role="tab"] { font: inherit; font-weight: 700; background: none; color: var(--c-muted); border: 0; border-radius: var(--c-radius) var(--c-radius) 0 0; padding: .6rem 1rem; cursor: pointer; }
+c-tabs [role="tab"][aria-selected="true"] { background: var(--c-accent); color: var(--c-on-accent); }
+c-tabs [role="tabpanel"] { padding: 1.25rem; }
+/* o CSS da página não pode reexibir o que o componente escondeu */
+c-tabs [role="tabpanel"][hidden], c-combobox [hidden] { display: none !important; }
+
+c-combobox { position: relative; max-width: 22rem; }
+c-combobox label { display: block; font-weight: 700; margin-bottom: .35rem; }
+c-combobox input:not([type="hidden"]) { width: 100%; font: inherit; color: var(--c-text); background: var(--c-surface); border: 2px solid var(--c-border); border-radius: var(--c-radius); padding: .65rem .8rem; }
+c-combobox ul { position: absolute; z-index: 3; left: 0; right: 0; max-height: 14rem; overflow: auto; margin-top: .35rem; padding: .25rem; list-style: none; background: var(--c-surface); border: 2px solid var(--c-border); border-radius: var(--c-radius); box-shadow: 0 16px 32px -16px rgb(10 20 60 / .45); }
+c-combobox li { padding: .5rem .65rem; border-radius: calc(var(--c-radius) - 3px); cursor: pointer; }
+c-combobox li:hover { background: color-mix(in srgb, var(--c-accent) 12%, var(--c-surface)); }
+c-combobox li[data-active] { background: var(--c-accent); color: var(--c-on-accent); }
+c-combobox li[aria-selected="true"] { font-weight: 700; }
+
+c-dialog dialog { margin: auto; width: min(28rem, calc(100% - 2rem)); border: 0; border-radius: calc(var(--c-radius) * 1.5); padding: 1.75rem; background: var(--c-surface); color: var(--c-text); box-shadow: 0 30px 60px -20px rgb(5 10 40 / .5); }
+c-dialog dialog::backdrop { background: rgb(10 16 45 / .6); }
+c-dialog .c-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+
+c-toaster { position: fixed; z-index: 10; right: 1rem; bottom: 1rem; width: min(24rem, calc(100% - 2rem)); display: grid; gap: .5rem; }
+c-toaster > div { display: grid; gap: .5rem; }
+.c-toast { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .8rem 1rem; background: var(--c-text); color: var(--c-surface); border-radius: var(--c-radius); box-shadow: 0 16px 32px -14px rgb(5 10 40 / .6); animation: c-in .35s cubic-bezier(.22, 1, .36, 1); }
+.c-toast[data-type="error"] { background: #9f1212; color: #fff; }
+.c-toast p { flex: 1 1 10rem; margin: 0; }
+.c-toast button { font: inherit; font-weight: 700; background: none; color: inherit; border: 1.5px solid currentColor; border-radius: var(--c-radius); padding: .3rem .7rem; cursor: pointer; }
+@keyframes c-in { from { translate: 0 1rem; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .c-toast { animation: none; } }
